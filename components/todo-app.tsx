@@ -81,13 +81,13 @@ export function TodoApp() {
         </TabsList>
       </Tabs>
       {visibleTodos.length === 0 ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-xl border border-dashed py-10 text-center text-sm text-muted-foreground">
           {todos.length === 0
             ? "할 일이 없습니다"
             : "해당하는 할 일이 없습니다"}
         </p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
           {visibleTodos.map((todo) => (
             <TodoItem
               key={todo.id}
@@ -99,16 +99,21 @@ export function TodoApp() {
           ))}
         </ul>
       )}
-      {completedCount > 0 && (
-        <div className="flex justify-end">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={clearCompleted}
-            className="text-muted-foreground hover:text-destructive"
-          >
-            완료한 일 지우기 ({completedCount})
-          </Button>
+      {todos.length > 0 && (
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-muted-foreground">
+            {todos.length - completedCount}개 남음
+          </span>
+          {completedCount > 0 && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={clearCompleted}
+              className="text-muted-foreground hover:text-destructive"
+            >
+              완료한 일 지우기 ({completedCount})
+            </Button>
+          )}
         </div>
       )}
     </div>
@@ -157,7 +162,7 @@ function TodoItem({
   }
 
   return (
-    <li className="group flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-muted/50">
+    <li className="group flex min-h-12 items-center gap-3 px-3 transition-colors hover:bg-muted/50">
       <Checkbox
         checked={todo.completed}
         onCheckedChange={onToggle}
